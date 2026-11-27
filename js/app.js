@@ -180,7 +180,7 @@
       h("div", { class: "s-tag", text: W.date.slice(8, 10) + " · " + W.date.slice(5, 7) + " · " + W.date.slice(0, 4) }), artImg("lily-white", "s-lily"));
     const box = h("div", { class: "count", role: "timer", "aria-label": U.timer });
     const cells = U.units.map(l => { const b = h("b", { text: "0" }); box.append(h("div", {}, b, h("span", { text: l }))); return b; });
-    $(".wrap", s).append(scrap, h("div", { class: "paper-count rv" }, h("p", { class: "eyebrow", text: T.countdownPaper }), box), quote(D.quotes.hero));
+    $(".wrap", s).append(scrap, h("div", { class: "paper-count rv" }, h("p", { class: "eyebrow", text: T.countdownPaper }), box), calButton(), quote(D.quotes.hero));
     const target = new Date(W.date).getTime();
     const tick = () => {
       let d = Math.max(0, target - Date.now()) / 1000;
@@ -188,6 +188,24 @@
     };
     if (!isNaN(target)) { tick(); cdTimer = setInterval(tick, 1000); }
     return s;
+  }
+
+  // Save the date: Apple devices get an .ics file (opens straight in the Calendar app, with reminders);
+  // Android and everything else opens Google Calendar (the app on Android phones)
+  function calButton() {
+    const C = W.calendar; if (!C) return null;
+    const utc = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const st = utc(C.start), en = utc(C.end), ua = navigator.userAgent;
+    const apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android/.test(ua);
+    const go = () => {
+      // a real .ics file on the site: iOS Safari (and WhatsApp/Instagram's browser) shows "Add to Calendar" straight away
+      if (apple) location.href = "assets/calendar/wedding-" + (lang === "id" ? "id" : "en") + ".ics";
+      else {
+        const q = new URLSearchParams({ action: "TEMPLATE", text: T.calTitle, dates: st + "/" + en, details: T.calDetails, location: C.location, ctz: "Asia/Jakarta" });
+        window.open("https://calendar.google.com/calendar/render?" + q, "_blank", "noopener");
+      }
+    };
+    return h("div", { class: "cal rv" }, h("button", { type: "button", class: "btn ghost cal-btn", onclick: go }, h("span", { class: "cal-i", "aria-hidden": "true" }), T.calBtn));
   }
 
   // Our love story: a closed storybook that opens on tap; pages turn with a flip
@@ -367,8 +385,8 @@
           : r.url ? h("a", { class: "btn ghost", href: r.url, target: "_blank", rel: "noopener noreferrer", text: U.wishBtn }) : h("p", { class: "cap", text: U.linkSoon })); })));
     const tg = h("button", { type: "button", class: "btn ghost gtoggle", "aria-controls": "gift-body" });
     const body = h("div", { class: "gbody", id: "gift-body" }, h("div", { class: "gin" }, groups));
-    const s = section("gift", "dark gift" + (giftOpen ? " open" : ""), ...head("", "", T.giftTitle),
-      h("div", { class: "letter-r rv" }, h("div", { class: "lp" }, h("p", { text: T.giftIntro })), Art.stick("seal", "seal-s")), h("div", { class: "rv" }, tg), body);
+    const s = section("gift", "dark gift" + (giftOpen ? " open" : ""), ...head(T.giftEyebrow || "", "", T.giftTitle),
+      h("div", { class: "gift-note rv" }, h("p", { text: T.giftIntro })), h("div", { class: "rv" }, tg), body);
     const paint = () => { s.classList.toggle("open", giftOpen); body.inert = !giftOpen; tg.setAttribute("aria-expanded", String(giftOpen)); tg.textContent = giftOpen ? T.giftClose : T.giftOpen; };
     tg.onclick = () => { giftOpen = !giftOpen; paint(); }; paint();
     $("h2", s).id = "gift-t"; return s;

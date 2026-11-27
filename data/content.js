@@ -60,9 +60,14 @@ window.WEDDING = {
     tracks: [
       { src: "assets/music/Johnny Stimson - Honeymoon (Official Audio).mp3", title: "Honeymoon", artist: "Johnny Stimson" },
       { src: "assets/music/Daniel Caesar - Best Part (Audio) ft. H.E.R..mp3", title: "Best Part", artist: "Daniel Caesar ft. H.E.R." },
-      { src: "assets/music/Robin Thicke - The Sweetest Love.mp3", title: "The Sweetest Love", artist: "Robin Thicke" }
+      { src: "assets/music/Robin Thicke - The Sweetest Love.mp3", title: "The Sweetest Love", artist: "Robin Thicke" },
+      { src: "assets/music/Sedalam Cintamu - Indra Lesmana feat. Nania.mp3", title: "Sedalam Cintamu", artist: "Indra Lesmana feat. Nania" },
+      { src: "assets/music/Perjumpaan Kita - Candra Darusman feat. Dian Sastrowardoyo.mp3", title: "Perjumpaan Kita", artist: "Candra Darusman feat. Dian Sastrowardoyo" }
     ]
   },
+
+  // "Save the date" button under the countdown: iPhone/iPad/Mac open the Calendar app (.ics), everyone else opens Google Calendar
+  calendar: { start: "2026-12-19T08:00:00+07:00", end: "2026-12-19T14:00:00+07:00", location: "Gedung Soos Sasono Suko, Cepu, Blora, Jawa Tengah" },
 
   rsvp: { endpoint: "https://script.google.com/macros/s/AKfycbxjdrHYKcfRBa0RPFD9BDBEtYzTuK43nOALiL273Xw9vEaGazgKIcwexv7Q4d06g8XT/exec", maxGuests: 4, deadline: "" },
 
@@ -93,9 +98,10 @@ window.WEDDING = {
         galleryTitle: "Moments",
         galleryCaption: "Two guarded hearts, one quiet wish, and a whirlwind year that turned into forever.",
         rsvpTitle: "Will You Join Us?",
-        giftTitle: "Warmest Wishes",
+        giftTitle: "A Token of Love", giftEyebrow: "Envelope · Address · Wishlist",
+        calBtn: "Save the date", calTitle: "The Wedding of Chiara & Adji", calDetails: "Akad Nikah 08.00 WIB · Reception 12.00–14.00 WIB. Invitation: https://chiara-adji.web.id",
         giftIntro: "Your blessings and warm wishes are truly more than enough. For those who have kindly asked and wish to share an additional blessing, you may do so through the details below.",
-        giftOpen: "View details", giftClose: "Close",
+        giftOpen: "View gift details", giftClose: "Close",
         wishesTitle: "Wishes",
         closing: "We have found our quiet certainty in each other. Thank you for walking alongside our story, and we truly look forward to celebrating the beginning of our forever with you.",
         madeBy: "This invitation was lovingly designed and made by the bride and groom themselves, Chiara & Adji."
@@ -212,9 +218,10 @@ window.WEDDING = {
         galleryTitle: "Momen",
         galleryCaption: "Dua hati yang saling menjaga, satu doa yang terwujud, dan perjalanan satu tahun yang menjelma selamanya.",
         rsvpTitle: "Berkenan Menjadi Bagian dari Hari Bahagia Kami?",
-        giftTitle: "Ungkapan Kasih",
+        giftTitle: "Tanda Kasih", giftEyebrow: "Amplop · Alamat · Wishlist",
+        calBtn: "Simpan tanggal", calTitle: "Pernikahan Chiara & Adji", calDetails: "Akad Nikah 08.00 WIB · Resepsi 12.00–14.00 WIB. Undangan: https://chiara-adji.web.id",
         giftIntro: "Doa restu dan ucapan hangat dari Anda sudah lebih dari cukup bagi kami. Bagi yang berkenan berbagi tanda kasih, dapat melalui keterangan berikut.",
-        giftOpen: "Lihat detail", giftClose: "Tutup",
+        giftOpen: "Lihat detail tanda kasih", giftClose: "Tutup",
         wishesTitle: "Ucapan & Doa",
         closing: "Kami telah menemukan kepastian dan ketenangan di dalam diri satu sama lain. Terima kasih atas ketulusan doa dan dukungan yang senantiasa mengiringi langkah kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami untuk menyambut hari istimewa ini bersama Bapak/Ibu/Saudara/i sekalian.",
         madeBy: "Undangan ini dirancang dan dibuat dengan sepenuh hati oleh kedua mempelai, Chiara & Adji."

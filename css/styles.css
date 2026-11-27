@@ -905,3 +905,18 @@ body{font-synthesis:none}
 .rg-overlay .rg-actions{gap:10px;margin-top:14px}
 .rg-overlay .rg-btn{max-width:260px;min-height:44px;font:600 11.5px var(--f-disp);letter-spacing:.2em}
 .rg-overlay .rg-link{font:600 11px var(--f-disp);letter-spacing:.22em;border-bottom-width:1px}
+
+/* ---------- Save the date (under the countdown) ---------- */
+.cal{position:relative;z-index:6;margin-top:28px}
+.cal .cal-btn{gap:10px;min-height:48px;padding:0 26px;font:italic 400 17px var(--f-book);letter-spacing:.02em;text-transform:none;color:var(--paper);border-color:var(--mist);background:rgba(251,248,240,.14)}
+.cal .cal-btn:hover{background:var(--paper);color:var(--forest);border-color:var(--paper)}
+.cal-i{width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--cal-ico) center/contain no-repeat;mask:var(--cal-ico) center/contain no-repeat;
+  --cal-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5'/%3E%3C/svg%3E")}
+
+/* ---------- A Token of Love: plain note on a soft translucent panel + clear drop-down button ---------- */
+.gift .eyebrow{color:var(--mist)}
+.gift .gift-note{max-width:440px;margin:22px auto 26px;padding:26px 22px;background:rgba(251,248,240,.13);border:1px solid rgba(251,248,240,.3);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.gift .gift-note p{margin:0;color:var(--paper);font:italic 400 17px/1.7 var(--f-book);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.gift .btn.gtoggle{background:var(--paper);color:var(--forest);border-color:var(--paper);min-height:52px;padding:0 30px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gift .btn.gtoggle:hover{background:var(--ivory);color:var(--forest)}
